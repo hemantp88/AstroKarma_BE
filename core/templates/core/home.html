@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstroKarma Billing API</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #182230; background: #f5f7fb; }
+    body { margin: 0; padding: 48px 20px; }
+    main { max-width: 780px; margin: 0 auto; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 8px 30px #1822300a; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    .subtle { color: #526174; line-height: 1.6; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0; padding: 7px 11px; border-radius: 999px; background: #eaf8ef; color: #176638; font-size: 14px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #24a15a; }
+    h2 { margin: 28px 0 12px; font-size: 17px; }
+    ul { margin: 0; padding-left: 20px; line-height: 1.9; }
+    a { color: #155eef; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #f1f4f9; padding: 3px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>AstroKarma Billing API</h1>
+      <p class="subtle">Backend service for wallet recharges and per-minute consultation sessions.</p>
+      <div class="status"><span class="dot"></span>Service is running</div>
+
+      <h2>Authentication</h2>
+      <ul>
+        <li><code>POST /api/v1/token/</code> — obtain JWT access and refresh tokens</li>
+        <li><code>POST /api/v1/token/refresh/</code> — refresh an access token</li>
+      </ul>
+
+      <h2>API endpoints</h2>
+      <ul>
+        <li><code>GET /api/v1/wallet/</code> — view your wallet</li>
+        <li><code>POST /api/v1/wallet/recharges/</code> — create a recharge intent</li>
+        <li><code>GET /api/v1/wallet/transactions/</code> — list wallet transactions</li>
+        <li><code>/api/v1/sessions/</code> — create, view, and finish consultation sessions</li>
+      </ul>
+
+      <h2>Administration</h2>
+      <p class="subtle">Staff can manage consultant profiles and review billing records in the <a href="/admin/">Django admin panel</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
