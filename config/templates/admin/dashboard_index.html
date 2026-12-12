@@ -1,0 +1,57 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<section class="billing-overview" aria-label="Billing overview">
+  <h2 class="billing-overview-title">Billing overview</h2>
+  <div class="billing-metrics">
+    <article class="billing-metric">
+      <span class="billing-label">Active sessions</span>
+      <strong class="billing-value">{{ dashboard.active_sessions }}</strong>
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Total sessions</span>
+      <strong class="billing-value">{{ dashboard.sessions }}</strong>
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Available consultants</span>
+      <strong class="billing-value">{{ dashboard.consultants }}</strong>
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Users</span>
+      <strong class="billing-value">{{ dashboard.users }}</strong>
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Wallets</span>
+      <strong class="billing-value">{{ dashboard.wallets }}</strong>
+    </article>
+    <article class="billing-metric billing-metric-balances">
+      <span class="billing-label">Wallet balances</span>
+      {% for entry in dashboard.wallet_totals %}
+        <span class="billing-currency"><strong>{{ entry.currency }}</strong><span>{{ entry.total|floatformat:2 }}</span></span>
+      {% empty %}
+        <strong class="billing-value">0.00</strong>
+      {% endfor %}
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Pending recharges</span>
+      <strong class="billing-value">{{ dashboard.pending_recharges }}</strong>
+    </article>
+    <article class="billing-metric">
+      <span class="billing-label">Ledger entries</span>
+      <strong class="billing-value">{{ dashboard.transactions }}</strong>
+    </article>
+  </div>
+</section>
+<style>
+  .billing-overview { margin: 0 0 24px; }
+  .billing-overview-title { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .billing-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+  .billing-metric { box-sizing: border-box; min-width: 0; padding: 16px; border: 1px solid var(--hairline-color); border-radius: 8px; background: var(--darkened-bg); }
+  .billing-label { display: block; margin-bottom: 10px; color: var(--body-quiet-color); font-size: 13px; line-height: 1.4; }
+  .billing-value { display: block; color: var(--body-fg); font-size: 26px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+  .billing-currency { display: flex; justify-content: space-between; gap: 12px; color: var(--body-fg); font-size: 14px; line-height: 1.5; }
+  .billing-currency + .billing-currency { margin-top: 4px; }
+  @media (max-width: 480px) { .billing-metrics { grid-template-columns: 1fr; } }
+</style>
+{{ block.super }}
+{% endblock %}
