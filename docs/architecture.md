@@ -1,3 +1,4 @@
+
 # Architecture and state flow
 
 ## State diagram
@@ -39,6 +40,18 @@ Celery scan -> lock session -> verify active and due -> lock wallet
 ```
 
 All balance-affecting writes occur in one database transaction. A database unique constraint on `(session_id, minute_number)` is the final duplicate-charge guard. Recharge credits likewise require a verified provider event, an idempotent reference, and an atomic ledger-plus-balance update.
+
+## Frontend integration
+
+The customer frontend lives in the separate [AstroKarma_FE repository](https://github.com/hemantp88/AstroKarma_FE). It is a dependency-free HTML/CSS/JavaScript app. Its Python development server serves the static files and forwards `/api/*` requests to Django, which keeps local browser requests same-origin and avoids CORS setup.
+
+```text
+Browser -> frontend dev server (127.0.0.1:5173)
+       -> /api/* proxy -> Django REST API (127.0.0.1:8000)
+       -> JWT auth, wallet, consultant, and consultation endpoints
+```
+
+See [Frontend setup in the README](../README.md#frontend-setup) for cloning and running both repositories locally. The proxy target defaults to `http://127.0.0.1:8000` and can be changed with `BACKEND_URL` when starting `dev_server.py`.
 
 ## Important architecture decisions
 

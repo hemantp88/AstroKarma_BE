@@ -61,6 +61,31 @@ python manage.py billing_worker --interval 2
 
 Then choose an available astrologer and start a consultation in the frontend. The first minute is charged immediately; later minutes are charged at minute boundaries. End the session from its card. The worker uses the same transactional billing service as Celery and needs no Redis for this local demo. Press `Ctrl+C` to stop it.
 
+## Frontend setup
+
+The customer-facing frontend is maintained in a separate repository: [AstroKarma_FE](https://github.com/hemantp88/AstroKarma_FE). It is a dependency-free HTML, CSS, and JavaScript app served by a small Python development server; it does not need Node.js or `npm install`.
+
+Clone it next to this backend repository:
+
+```bash
+git clone https://github.com/hemantp88/AstroKarma_FE.git ../AstroKarma-frontend
+```
+
+Start the backend first, following [Local setup](#local-setup), and leave it running at `http://127.0.0.1:8000`. In another terminal, start the frontend:
+
+```bash
+cd ../AstroKarma-frontend
+python3 dev_server.py
+```
+
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). The frontend development server serves the static app and proxies `/api/*` requests to Django, so local browser CORS configuration is not needed. To use a different backend address or frontend port, run:
+
+```bash
+BACKEND_URL=http://127.0.0.1:8001 PORT=5173 python3 dev_server.py
+```
+
+Create a customer account in Django admin or with `createsuperuser`. To try consultations, create an available `ConsultantProfile` and ensure the customer's wallet can cover the consultant's first minute. The frontend signs in through the JWT API and supports wallet activity, recharge intent creation, and consultation start/end. A recharge intent remains pending until a verified payment event is processed; the development-only simulation is available when `DEBUG=true`.
+
 ## Production billing worker
 
 In production, run Redis, then start Celery:
